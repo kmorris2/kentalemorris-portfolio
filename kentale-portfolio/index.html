@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kentalé Morris II</title>
+<meta name="claude:search" content="A soft, light portfolio for a design systems and UX engineer. Visitors read three in-depth case studies with decisions and trade-offs, restyle the page in a token playground that exports CSS, React Native and JSON, and try a component lab with a data table, an accessible combobox, a visual regression slider and a codemod diff. Figma-to-Storybook screenshots open in a lightbox, like a pin board of work.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: soft, calm, precise; warm air around confident work.
+   IDEA: a pin board of real work sitting on a living design system the visitor can retheme.
+   PICTURE: overlapping pinned screenshots of shipped components in the hero; tokens restyle everything.
+   COLOUR and TYPE: warm off-white, soft ink, one gentle periwinkle accent; Fraunces headings, Inter body.
+   LAYOUT: short hero, three case studies, playground, Figma to Storybook, lab, about, contact; case studies open as their own pages. */
+:root{color-scheme:light dark;--bg:light-dark(#f7f5f1,#121318);--sf:light-dark(#ffffff,#1b1d25);--bg2:light-dark(#efece6,#171920);--ink:light-dark(#1f1e24,#ecebf1);--mut:light-dark(#6a6873,#a4a3ae);--line:light-dark(#e6e1d9,#2a2c37);--acc:#5466d6;--acc-ink:#fff;--soft:light-dark(color-mix(in srgb,var(--acc) 9%,#fff),color-mix(in srgb,var(--acc) 20%,#121318));--acc-t:light-dark(var(--acc),color-mix(in srgb,var(--acc) 55%,#fff));--r:14px;--pad:1;--scale:1.2;--sh:0 1px 2px #1f1e240a,0 12px 32px -14px #1f1e2426;--ok:light-dark(#2f7a55,#62cf95);--bad:light-dark(#b8413a,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(32px,4vw,46px)}h3{font-size:24px}
+p{margin:0 0 1em;max-width:66ch}a{color:var(--acc-t)}
+.band{padding:clamp(40px,6vw,96px) max(5vw,18px)}.wrap{max-width:1200px;margin:0 auto}
+.lead{color:var(--mut);font-size:17px}.k{font-size:14px;font-weight:600;color:var(--acc-t);margin-bottom:12px}
+.sec-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,4vw,64px);margin-bottom:36px;align-items:end}
+pre,.scroll{overflow-x:auto}code,pre{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13.5px}code{overflow-wrap:anywhere}html{scroll-padding-top:80px}
+.btn{font:600 15px/1 Inter,sans-serif;min-height:46px;padding:0 calc(20px*var(--pad));border-radius:999px;border:1.5px solid var(--acc);background:var(--acc);color:var(--acc-ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none;transition:transform .15s,box-shadow .2s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px -8px color-mix(in srgb,var(--acc) 60%,transparent)}
+.btn.ghost{background:transparent;color:var(--acc-t);border-color:color-mix(in srgb,var(--acc) 40%,var(--line))}
+.chip{display:inline-flex;align-items:center;padding:4px calc(11px*var(--pad));border-radius:999px;background:var(--soft);color:var(--acc-t);font-size:13px;font-weight:500}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.card{background:var(--sf);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+kbd{font:500 12px Inter,sans-serif;border:1px solid var(--line);border-radius:5px;padding:1px 6px;color:var(--mut);background:var(--sf)}
+@media(max-width:760px){.sec-h{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px)}
+.nav .wrap{display:flex;align-items:center;gap:10px;padding:12px max(5vw,18px);flex-wrap:wrap}
+.brand{font:500 20px Fraunces,serif;color:var(--ink);text-decoration:none;margin-inline-end:auto}
+.links{display:flex;gap:2px;flex-wrap:wrap}.links a{color:var(--mut);text-decoration:none;padding:10px 12px;border-radius:999px;font-size:14px;font-weight:500}.links a:hover{color:var(--ink);background:var(--bg2)}
+.tool{min-height:40px;border:1px solid var(--line);background:var(--sf);color:var(--ink);border-radius:999px;padding:0 14px;font:500 14px Inter,sans-serif;cursor:pointer;display:inline-flex;gap:8px;align-items:center;text-decoration:none}
+.tool[aria-pressed=true]{background:var(--soft);border-color:var(--acc);color:var(--acc-t)}
+.nav .btn{min-height:40px;font-size:14px}
+@media(max-width:900px){.links{display:none}}@media(max-width:520px){#inspectBtn{display:none}}
+</style>
+<nav class="nav" aria-label="Main"><div class="wrap">
+  <a class="brand" href="#top">Kentalé Morris II</a>
+  <div class="links"><a href="#work">Work</a><a href="#playground">Playground</a><a href="#process">Figma to Storybook</a><a href="#lab">Lab</a><a href="#about">About</a></div>
+  <button class="tool" id="inspectBtn" aria-pressed="false" title="Label every component on the page">Inspect</button>
+  <button class="tool" id="cmdBtn" aria-haspopup="dialog" aria-label="Jump to a section"><kbd>⌘K</kbd></button>
+  <a class="btn" href="https://drive.google.com/file/d/1dan9A9uHonLh2ZwUs_WWaEyeG0Lv54GF/preview" data-resume target="_blank" rel="noopener">Resume ↗</a>
+</div></nav>
+
+<main id="main">
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,5vw,72px);align-items:center;padding-top:clamp(28px,5vw,72px)}
+.hero h1{font-size:clamp(44px,6.2vw,80px);line-height:1}
+.role{font-size:clamp(18px,2vw,21px);color:var(--ink);margin:18px 0 14px;max-width:36ch;line-height:1.45}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:28px 0}
+.stat b{display:block;font:500 clamp(26px,3vw,34px)/1 Fraunces,serif;color:var(--acc-t)}.stat span{font-size:13px;color:var(--mut);display:block;margin-top:6px;line-height:1.4}
+.pins{position:relative;aspect-ratio:1.08;max-height:560px}
+.pins .pin{all:unset;position:absolute;box-sizing:border-box;cursor:zoom-in;border-radius:16px;overflow:hidden;background:var(--sf);border:6px solid var(--sf);box-shadow:0 2px 4px #1f1e2410,0 24px 50px -20px #1f1e2450;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.pins .pin img{display:block;width:100%;height:auto;border-radius:10px}
+.pins .pin:hover,.pins .pin:focus-visible{z-index:5;box-shadow:0 2px 4px #1f1e2410,0 34px 70px -24px #1f1e2470}
+.pins .p1{width:70%;left:0;top:4%;transform:rotate(-3deg)}.pins .p1:hover{transform:rotate(-1deg) translateY(-6px)}
+.pins .p2{width:62%;right:0;top:30%;transform:rotate(2.5deg)}.pins .p2:hover{transform:rotate(1deg) translateY(-6px)}
+.pins .p3{width:56%;left:8%;bottom:0;transform:rotate(-1deg)}.pins .p3:hover{transform:rotate(0) translateY(-6px)}
+.tokchip{position:absolute;right:4%;top:2%;z-index:6;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:999px;background:var(--sf);box-shadow:var(--sh);font:500 13px "JetBrains Mono",monospace;color:var(--mut)}
+.tokchip i{width:18px;height:18px;border-radius:50%;background:var(--acc)}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.pins{max-width:620px;width:100%;margin:0 auto}}
+@media(max-width:480px){.stats{grid-template-columns:minmax(0,1fr)}.stat{display:flex;gap:12px;align-items:baseline}.stat span{margin:0}}
+</style>
+<header class="band" id="top"><div class="wrap hero">
+  <div>
+    <h1>Kentalé Morris II</h1>
+    <p class="role">Senior design systems engineer. I turn design intent into accessible components that product teams can trust.</p>
+    <p class="lead">Five years in frontend, three building Target's Canvas design system with React, TypeScript, Storybook and Figma. Lately I'm building AI workflows that help engineers and tools apply the system correctly.</p>
+    <div class="stats" data-ds="StatGroup">
+      <div class="stat"><b>1,200+</b><span>internal apps on the DataTable I led</span></div>
+      <div class="stat"><b>49→84%</b><span>Canvas adoption across eligible apps</span></div>
+      <div class="stat"><b>1,000+</b><span>teams on a dashboard I built</span></div>
+    </div>
+    <div class="row"><a class="btn" href="#work" data-ds="Button / primary">See selected work</a><a class="btn ghost" href="https://www.linkedin.com/in/kental%C3%A9-morris-ii-3b0ab8188/" target="_blank" rel="noopener" data-ds="Button / ghost">LinkedIn ↗</a></div>
+  </div>
+  <div class="pins" data-gallery data-ds="PinBoard">
+    <span class="tokchip" aria-hidden="true"><i></i><span id="chipHex">#5466d6</span></span>
+    <button class="pin p1 shot" data-src="shell-storybook.png" data-cap="Storybook · Application shell in dark mode with alert banner, search, side nav, breadcrumbs and tabs"><img src="work/shell-storybook.png" alt="Storybook application shell in dark mode" width="740" height="442"></button>
+    <button class="pin p2 shot" data-src="table-columns.png" data-cap="Storybook · DataTable column manager with filter, visibility, pinning and drag handles"><img src="work/table-columns.png" alt="DataTable column manager in Storybook" width="740" height="443"></button>
+    <button class="pin p3 shot" data-src="button-storybook.png" data-cap="Storybook · ButtonGroup variants, full width, icon-only, disabled and loading states"><img src="work/button-storybook.png" alt="ButtonGroup stories in Storybook" width="740" height="443"></button>
+  </div>
+</div></header>
+
+<style>
+.works{display:grid;gap:22px}
+.wk{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);text-decoration:none;color:inherit;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.wk:hover{transform:translateY(-3px);box-shadow:0 2px 4px #1f1e2410,0 30px 60px -28px #1f1e2450}
+.wk .cv{background:var(--soft);padding:clamp(18px,3vw,36px);display:grid;place-items:center}
+.wk .cv img{width:100%;height:auto;border-radius:10px;box-shadow:0 18px 40px -20px #1f1e2460;display:block}
+.wk .tx{padding:clamp(22px,3vw,40px);display:flex;flex-direction:column;justify-content:center;gap:12px}
+.wk h3{font-size:clamp(26px,3vw,34px)}.wk p{color:var(--mut);margin:0}
+.wk .go{font-weight:600;color:var(--acc-t);margin-top:6px}
+.wk:nth-child(2){grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}.wk:nth-child(2) .cv{order:2}
+@media(max-width:820px){.wk,.wk:nth-child(2){grid-template-columns:minmax(0,1fr)}.wk:nth-child(2) .cv{order:0}}
+</style>
+<section class="band" id="work" style="padding-top:24px"><div class="wrap">
+  <div class="sec-h"><div><div class="k">Selected work</div><h2>Three projects, told through the decisions behind them</h2></div>
+    <p class="lead">Each case study covers the problem, my role, the trade-offs I weighed and what changed. Short on time? The cards give the gist.</p></div>
+  <div class="works" id="works"></div>
+</div></section>
+
+<style>
+.pg{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);overflow:hidden;border-radius:calc(var(--r) + 8px)}
+.ctrls{padding:26px;border-inline-end:1px solid var(--line);display:grid;gap:22px;align-content:start}
+.ctrls h3{font-size:22px}.fld{display:grid;gap:8px}.fld>label,.fld>span{font-size:13px;font-weight:600}.fld output{font-weight:500;color:var(--mut)}
+.sw{display:flex;gap:10px;flex-wrap:wrap}.sw button{width:42px;height:42px;border-radius:50%;border:3px solid var(--sf);box-shadow:0 0 0 1.5px var(--line);cursor:pointer}
+.sw button[aria-checked=true]{box-shadow:0 0 0 2.5px var(--ink)}
+input[type=range]{width:100%;accent-color:var(--acc);height:28px}
+.seg{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--sf);padding:3px;gap:2px}.seg button{flex:1;min-height:38px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}.seg button[aria-checked=true]{background:var(--acc);color:var(--acc-ink)}
+.stage{padding:clamp(18px,3vw,34px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-content:start;background:var(--bg2);font-size:calc(15px*var(--scale)/1.2)}
+.demo{background:var(--sf);border:1px solid var(--line);border-radius:var(--r);padding:calc(18px*var(--pad))}
+.demo h4{margin:0 0 4px;font:600 calc(1em*var(--scale)) Inter,sans-serif}.demo .m{color:var(--mut);font-size:.9em;margin-bottom:14px}
+.demo .btn{border-radius:var(--r)}
+.inp{display:grid;gap:6px;font-size:.9em;font-weight:600}.inp input{font:16px Inter,sans-serif;min-height:44px;padding:0 calc(12px*var(--pad));border:1.5px solid var(--line);border-radius:var(--r);background:var(--sf);color:var(--ink)}.inp input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 4px var(--soft)}
+.switch{display:flex;align-items:center;gap:10px;cursor:pointer;font-size:.92em;min-height:44px}.switch input{appearance:none;width:44px;height:26px;border-radius:999px;background:var(--line);position:relative;cursor:pointer;transition:.2s;margin:0;flex:none}.switch input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px #0003}.switch input:checked{background:var(--acc)}.switch input:checked::after{left:21px}
+.alert{border-radius:var(--r);padding:calc(12px*var(--pad)) calc(16px*var(--pad));background:var(--soft);font-size:.9em}
+.prog{height:10px;border-radius:999px;background:var(--line);overflow:hidden}.prog i{display:block;height:100%;width:68%;background:var(--acc);border-radius:inherit}
+.exp{grid-column:1/-1;background:var(--sf);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.exp header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 6px 6px 10px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.exp pre{margin:0;padding:16px;color:var(--mut);min-height:150px;line-height:1.6}
+.tabs{display:flex;gap:2px;flex-wrap:wrap}.tabs button{min-height:38px;padding:0 12px;border:0;border-radius:999px;background:none;color:var(--mut);font:500 13.5px Inter,sans-serif;cursor:pointer}.tabs button[aria-selected=true]{background:var(--soft);color:var(--acc-t)}
+@media(max-width:860px){.pg{grid-template-columns:minmax(0,1fr)}.ctrls{border-inline-end:0;border-bottom:1px solid var(--line)}}
+@media(max-width:560px){.stage{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="playground"><div class="wrap">
+  <div class="sec-h"><div><div class="k">Token playground</div><h2>One token source, web and React Native</h2></div>
+    <p class="lead">Change a token and every component on this page follows. Then open the export to see the same decision as CSS, React Native or design-token JSON. One source keeps every surface in step.</p></div>
+  <div class="pg card" data-ds="TokenPlayground">
+    <div class="ctrls" role="group" aria-labelledby="pgT">
+      <h3 id="pgT">Tokens</h3>
+      <div class="fld"><span id="accL">color.brand.primary</span><div class="sw" role="radiogroup" aria-labelledby="accL" id="sw"></div></div>
+      <div class="fld"><label for="rad">radius.base <output id="radO">14px</output></label><input type="range" id="rad" min="0" max="24" value="14"></div>
+      <div class="fld"><span id="denL">space.density</span><div class="seg" role="radiogroup" aria-labelledby="denL" id="den"></div></div>
+      <div class="fld"><label for="sc">type.scale <output id="scO">1.20</output></label><input type="range" id="sc" min="1.1" max="1.4" step="0.05" value="1.2"></div>
+      <button class="btn ghost" id="reset" type="button">Reset tokens</button>
+    </div>
+    <div class="stage">
+      <div class="demo" data-ds="Card"><h4>Create a release</h4><div class="m">Components inherit radius, density and color.</div>
+        <div class="inp" data-ds="TextField"><label for="relName">Release name</label><input id="relName" value="Spring refresh"></div>
+        <div class="row" style="margin-top:14px"><button class="btn" type="button" data-ds="Button / primary">Publish</button><button class="btn ghost" type="button" data-ds="Button / ghost">Save draft</button></div></div>
+      <div class="demo" data-ds="Card"><h4>Settings</h4><div class="m">Switches keep a visible focus ring.</div>
+        <label class="switch" data-ds="Switch"><input type="checkbox" role="switch" checked> Visual regression on PRs</label>
+        <label class="switch" data-ds="Switch"><input type="checkbox" role="switch"> Block merge on a11y violations</label>
+        <div class="row" style="margin-top:8px"><span class="chip" data-ds="Chip">React</span><span class="chip" data-ds="Chip">TypeScript</span><span class="chip" data-ds="Chip">WCAG 2.2</span></div></div>
+      <div class="demo" data-ds="Card"><h4>Migration progress</h4><div class="m">Sample value</div><div class="prog" data-ds="ProgressBar" role="progressbar" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100" aria-label="Sample progress"><i></i></div></div>
+      <div class="alert" data-ds="Alert / info" role="note"><strong>Remembered.</strong> Your theme is saved in this browser for next time.</div>
+      <div class="exp" data-ds="TokenExport"><header><div class="tabs" role="tablist" aria-label="Export format" id="expTabs"></div><button class="tool" id="copyTok" type="button">Copy</button></header><pre id="tokOut" role="tabpanel" tabindex="0"></pre></div>
+    </div>
+  </div>
+  <p class="note">A concept demo of token output for multiple targets, written for this portfolio.</p>
+</div></section>
+
+<style>
+.alt{background:var(--bg2)}
+.stair{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;align-items:end;height:220px;margin-bottom:30px}
+.stair button{height:var(--h);border:1px solid var(--line);border-radius:var(--r);background:var(--sf);color:var(--ink);cursor:pointer;text-align:left;padding:14px;display:flex;flex-direction:column;gap:3px;font:inherit;transition:background .2s,transform .2s;box-shadow:var(--sh)}
+.stair button:hover{transform:translateY(-2px)}
+.stair button b{font:600 14.5px/1.25 Inter,sans-serif}.stair button small{font-size:12px;color:var(--mut)}
+.stair button .nm{font:500 24px/1 Fraunces,serif;color:var(--acc-t)}
+.stair button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}.stair button[aria-selected=true] small,.stair button[aria-selected=true] .nm{color:var(--acc-ink)}
+.cs-top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;margin-bottom:24px}
+.cs-top h3{font-size:clamp(26px,3vw,34px);margin-bottom:10px}
+.cx{background:var(--sf);border-radius:var(--r);padding:20px;font-size:15px;border:1px solid var(--line)}.cx strong{display:block;color:var(--acc-t);margin-bottom:6px}
+.lanes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.lane{padding:22px}
+.lane h4{margin:0 0 10px;font:600 17px Inter,sans-serif;display:flex;align-items:center;gap:8px}
+.lane h4 i{width:10px;height:10px;border-radius:3px;background:var(--acc)}.lane.sb h4 i{background:#e5649b}
+.lane ul{margin:0 0 18px;padding-inline-start:18px;display:grid;gap:4px;font-size:15px}
+.shots{display:grid;gap:14px}
+.shot{all:unset;cursor:zoom-in;display:block;width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg2)}
+.shot img{display:block;width:100%;height:auto;transition:transform .35s}.shot:hover img{transform:scale(1.02)}
+.shot span{display:block;padding:9px 13px;font-size:13px;color:var(--mut);border-top:1px solid var(--line);background:var(--sf)}
+.shot:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.take{margin-top:24px;font:400 21px/1.45 Fraunces,serif;max-width:62ch;color:var(--ink)}
+@media(max-width:860px){.cs-top,.lanes{grid-template-columns:minmax(0,1fr)}.stair{height:auto;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}.stair button{height:auto;min-height:80px}}
+@media(max-width:420px){.stair{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band alt" id="process"><div class="wrap">
+  <div class="sec-h"><div><div class="k">How I work · Figma to Storybook</div><h2>From design intent to a coded prototype</h2></div>
+    <p class="lead">Each component is treated like a product. I research it, specify it in Figma, then stress-test it in Storybook with real props, states and synthetic data. The steps climb in complexity from a Button to the DataTable. Click any screenshot to enlarge it.</p></div>
+  <div class="stair" role="tablist" aria-label="Component case studies" id="stair"></div>
+  <div id="csPanel" role="tabpanel" tabindex="0" data-gallery></div>
+</div></section>
+
+<style>
+.labtabs{margin-bottom:20px}.labtabs button{min-height:44px;padding:0 18px;font-size:14.5px}
+.lp[hidden]{display:none}
+.dtbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:12px;border-bottom:1px solid var(--line)}
+.dtbar input[type=search]{flex:1 1 220px;font:16px Inter,sans-serif;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--sf);color:var(--ink)}
+.sel{font-size:14px;color:var(--mut);margin-inline-start:auto}
+.dt{width:100%;border-collapse:separate;border-spacing:0;font-size:14.5px}
+.dt th,.dt td{text-align:left;padding:calc(12px*var(--pad)) 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+.dt.compact th,.dt.compact td{padding-block:6px}
+.dt thead th{background:var(--bg2);font-weight:600;font-size:13px}
+.dt th button{all:unset;cursor:pointer;display:inline-flex;gap:6px;align-items:center;min-height:32px}.dt th button:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:4px}
+.dt th[aria-sort] .ar{opacity:1;color:var(--acc-t)}.ar{opacity:.35;font-size:11px}
+.dt tbody tr:hover td{background:var(--bg2)}.dt tbody tr[aria-selected=true] td{background:var(--soft)}
+.dt td:focus{outline:3px solid var(--acc);outline-offset:-3px}
+.dt .n{text-align:right;font-variant-numeric:tabular-nums}
+.dt input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc);margin:0;cursor:pointer}
+.st{display:inline-flex;align-items:center;gap:6px;font-weight:500}.st::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.st.stable{color:var(--ok)}.st.beta{color:var(--acc-t)}.st.deprecated{color:var(--bad)}
+.hint{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:10px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.pad{padding:24px}
+.cb{position:relative}.cb input{width:100%;font:16px Inter,sans-serif;min-height:48px;padding:0 44px 0 16px;border:1.5px solid var(--line);border-radius:var(--r);background:var(--sf);color:var(--ink)}
+.cb input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 4px var(--soft)}
+.cb .tg{position:absolute;right:4px;top:4px;width:40px;height:40px;border:0;background:none;color:var(--mut);cursor:pointer;border-radius:8px}
+.lb{list-style:none;margin:6px 0 0;padding:6px;border:1px solid var(--line);border-radius:var(--r);background:var(--sf);max-height:260px;overflow:auto;box-shadow:var(--sh)}
+.lb li{padding:10px 12px;border-radius:10px;cursor:pointer;display:flex;justify-content:space-between;gap:10px}
+.lb li small{color:var(--mut)}.lb li[aria-selected=true]{background:var(--soft);color:var(--acc-t)}.lb li mark{background:none;color:inherit;font-weight:700;text-decoration:underline}
+.lb .empty{color:var(--mut);cursor:default}
+.log{font:13px/1.6 "JetBrains Mono",monospace;background:#1b1d2b;color:#d5d8ff;border-radius:var(--r);padding:16px;min-height:250px;max-height:310px;overflow:auto}
+.log div{padding:2px 0;border-bottom:1px solid #ffffff10}.log b{color:#9ba6ff;font-weight:500}
+.vr{position:relative;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;height:300px;background:var(--bg2);user-select:none;touch-action:none}
+.vr .layer{position:absolute;inset:0;display:grid;place-items:center}
+.vr .layer.b{clip-path:inset(0 0 0 var(--x,50%))}
+.mock{width:min(340px,82%);background:#fff;color:#1f1e24;border:1px solid #e6e1d9;border-radius:14px;padding:20px;box-shadow:0 10px 30px -18px #0005}
+.mock .t{font-weight:600;margin-bottom:4px}.mock .s{font-size:13px;color:#6a6873;margin-bottom:14px}
+.mock .bt{display:inline-flex;min-height:40px;align-items:center;padding:0 16px;border-radius:10px;background:#b8413a;color:#fff;font-weight:600;font-size:14px}
+.layer.b .mock .bt{padding:0 22px;background:#c4554e;border-radius:4px}
+.diffbox{position:absolute;border:2px dashed #e5649b;background:#e5649b1f;border-radius:8px;display:none}
+.vr.showdiff .diffbox{display:block}
+.handle{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;background:var(--ink);pointer-events:none}.handle::after{content:"⇆";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:14px}
+.tag{position:absolute;top:10px;font-size:12px;font-weight:600;background:var(--sf);border:1px solid var(--line);padding:3px 10px;border-radius:999px}
+.pipe{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:16px}.pipe span{padding:7px 12px;border-radius:999px;background:var(--soft);color:var(--acc-t);font-size:13.5px;font-weight:500}.pipe em{color:var(--mut);font-style:normal}
+.code{background:#1b1d2b;color:#e2e4ff;border-radius:var(--r);padding:18px;margin:0;line-height:1.7;min-height:230px}
+.code .d{color:#ff9e97;background:#ff5a4c1a;display:block}.code .a{color:#8fe6b4;background:#3ed48a1a;display:block}.code .c{color:#8a90b8}
+.ctabs{margin-bottom:10px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="lab"><div class="wrap">
+  <div class="sec-h"><div><div class="k">Component lab</div><h2>Patterns I build, working right here</h2></div>
+    <p class="lead">Small, faithful versions of the patterns I ship. They're keyboard-first and built to the ARIA patterns. Try them with a mouse, then put it down and use the keyboard.</p></div>
+  <div class="tabs labtabs" role="tablist" aria-label="Lab demos" id="labTabs">
+    <button role="tab" aria-selected="true" aria-controls="lp-table" id="lt-table">DataTable</button><button role="tab" aria-selected="false" aria-controls="lp-combo" id="lt-combo" tabindex="-1">Combobox</button><button role="tab" aria-selected="false" aria-controls="lp-vr" id="lt-vr" tabindex="-1">Visual regression</button><button role="tab" aria-selected="false" aria-controls="lp-cm" id="lt-cm" tabindex="-1">Codemod</button>
+  </div>
+
+  <div class="lp" id="lp-table" role="tabpanel" aria-labelledby="lt-table">
+    <div class="card" style="overflow:hidden" data-ds="DataTable">
+      <div class="dtbar"><label for="q" style="position:absolute;left:-9999px">Filter components</label><input type="search" id="q" placeholder="Filter by name, category or status" autocomplete="off">
+        <div class="seg" role="radiogroup" aria-label="Row density" id="dtDen" style="width:220px"><button role="radio" aria-checked="true" data-v="cozy">Comfortable</button><button role="radio" aria-checked="false" data-v="compact" tabindex="-1">Compact</button></div>
+        <span class="sel" id="selC" aria-live="polite">0 selected</span></div>
+      <div class="scroll"><table class="dt" role="grid" id="dt" aria-label="Component inventory"><thead></thead><tbody></tbody></table></div>
+    </div>
+    <div class="hint"><span><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> move between cells</span><span><kbd>Space</kbd> select a row</span><span><kbd>Home</kbd><kbd>End</kbd> jump within a row</span></div>
+    <p class="note">Sample component inventory, made up for this demo.</p>
+  </div>
+
+  <div class="lp" id="lp-combo" role="tabpanel" aria-labelledby="lt-combo" hidden>
+    <div class="two">
+      <div class="card pad" data-ds="Combobox">
+        <label for="cbi" style="display:block;font-weight:600;margin-bottom:8px">Find a design token</label>
+        <div class="cb"><input id="cbi" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="cbl" autocomplete="off" placeholder="Try “space” or “focus”"><button class="tg" id="cbt" type="button" tabindex="-1" aria-label="Show all tokens">▾</button></div>
+        <ul class="lb" id="cbl" role="listbox" aria-label="Design tokens" hidden></ul>
+        <p class="note" id="cbp" style="font-size:14px">Nothing selected yet.</p>
+      </div>
+      <div><div class="log" id="log" aria-hidden="true" data-ds="ScreenReaderLog"><div><b>sr</b> Waiting for focus…</div></div>
+        <p class="note">An approximation of screen reader output, written to show the ARIA wiring.</p></div>
+    </div>
+  </div>
+
+  <div class="lp" id="lp-vr" role="tabpanel" aria-labelledby="lt-vr" hidden>
+    <div class="two">
+      <div>
+        <div class="vr" id="vr" data-ds="VisualDiff">
+          <div class="layer a"><div class="mock"><div class="t">Delete repository?</div><div class="s">This removes all branches and history.</div><span class="bt">Delete</span></div></div>
+          <div class="layer b"><div class="mock"><div class="t">Delete repository?</div><div class="s">This removes all branches and history.</div><span class="bt">Delete</span><div class="diffbox" id="dbx"></div></div></div>
+          <div class="handle"></div><span class="tag" style="left:10px">Baseline</span><span class="tag" style="right:10px">Candidate</span>
+        </div>
+        <label for="vrx" style="position:absolute;left:-9999px">Comparison position</label><input type="range" id="vrx" min="0" max="100" value="50" style="margin-top:12px">
+        <label class="switch"><input type="checkbox" role="switch" id="diffT"> Highlight the pixel diff</label>
+      </div>
+      <div class="card pad">
+        <h3 style="font-size:22px;margin-bottom:10px">Catching the 4-pixel regression</h3>
+        <p style="font-size:15px">Drag the slider. The candidate build changed the button's padding, color and radius. A unit test would pass it and a reviewer might miss it. That's why I'm moving our component tests from Cypress to Playwright with screenshot and Prefix visual regression checks.</p>
+        <div class="pipe" aria-label="Test pipeline"><span>Unit</span><em>→</em><span>Integration</span><em>→</em><span>Playwright E2E</span><em>→</em><span>Screenshot</span><em>→</em><span>Prefix VR</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lp" id="lp-cm" role="tabpanel" aria-labelledby="lt-cm" hidden>
+    <div class="tabs ctabs" role="tablist" aria-label="Codemod view" id="migTabs"><button role="tab" aria-selected="true" data-v="diff">Diff</button><button role="tab" aria-selected="false" data-v="before" tabindex="-1">Before (v7)</button><button role="tab" aria-selected="false" data-v="after" tabindex="-1">After (v8)</button></div>
+    <pre class="code" id="code" role="tabpanel" tabindex="0" data-ds="CodeDiff"></pre>
+    <p class="note">An illustrative codemod transform, not Canvas source code.</p>
+  </div>
+</div></section>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px)}
+.princ{display:grid;gap:14px;margin-top:24px}.princ div{padding:18px 20px}.princ b{display:block;margin-bottom:4px}.princ span{color:var(--mut);font-size:15px}
+.tl{display:grid;border-inline-start:2px solid var(--line);margin-inline-start:6px}
+.job{position:relative;padding:0 0 30px 26px}.job::before{content:"";position:absolute;left:-8px;top:7px;width:14px;height:14px;border-radius:50%;background:var(--bg2);border:3px solid var(--acc)}
+.job header{display:flex;justify-content:space-between;gap:4px 16px;flex-wrap:wrap;align-items:baseline}
+.job h3{font-size:21px}.when{font-size:14px;color:var(--mut);white-space:nowrap}.org{color:var(--acc-t);font-weight:500;margin:2px 0 8px;font-size:15px}
+.job ul{margin:0;padding-inline-start:18px;display:grid;gap:5px;font-size:15px;color:var(--mut)}
+.job details summary{cursor:pointer;color:var(--acc-t);font-weight:600;font-size:14px;min-height:32px;display:inline-flex;align-items:center}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:40px}
+.skills .card{padding:20px}.skills h3{font-size:18px;margin-bottom:12px;font-family:Inter,sans-serif;font-weight:600}
+@media(max-width:860px){.about{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="about"><div class="wrap">
+  <div class="about">
+    <div>
+      <div class="k">About</div><h2>Engineer first, with a designer's eye</h2>
+      <p class="lead" style="margin-top:18px">I studied computer science at Fisk University and took the Google UX Design certificate at the same time, and I've worked between the two ever since. I like the unglamorous parts of a design system: the keyboard model, the invalid states, the migration path. Getting those right is what earns teams' trust.</p>
+      <div class="princ">
+        <div class="card"><b>Accessibility is part of the API</b><span>Focus, roles and keyboard behavior are designed with the props, not patched in later.</span></div>
+        <div class="card"><b>Make adoption the easy path</b><span>Codemods, docs and real support matter as much as the components themselves.</span></div>
+        <div class="card"><b>Verify, then trust</b><span>Stories, screenshots and visual regression keep humans and AI tools honest.</span></div>
+      </div>
+    </div>
+    <div><div class="k">Experience</div><div class="tl" id="tl"></div></div>
+  </div>
+  <div class="skills" id="skills"></div>
+</div></section>
+
+<style>
+.contact{text-align:center}.contact h2{font-size:clamp(36px,5vw,60px);max-width:16ch;margin:0 auto}
+.contact .lead{margin:18px auto 30px}
+.cl{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.mail{display:inline-flex;align-items:center;gap:6px;padding:6px 6px 6px 22px;border-radius:999px;background:var(--sf);border:1px solid var(--line);box-shadow:var(--sh);flex-wrap:wrap;justify-content:center}
+.mail strong{font-weight:500;overflow-wrap:anywhere}
+footer{padding:28px max(5vw,18px) 40px;font-size:13px;color:var(--mut);text-align:center}
+</style>
+<section class="band contact" id="contact"><div class="wrap">
+  <div class="k">Contact</div>
+  <h2>Let's build the foundations your teams ship on</h2>
+  <p class="lead">I'm open to UX engineering and design systems roles, remote or hybrid, from Minneapolis–Saint Paul.</p>
+  <div class="cl">
+    <div class="mail"><strong>Kentale.Morris2@gmail.com</strong><button class="btn" type="button" data-copy="Kentale.Morris2@gmail.com" style="min-height:40px">Copy email</button></div>
+    <a class="btn ghost" href="https://www.linkedin.com/in/kental%C3%A9-morris-ii-3b0ab8188/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <a class="btn ghost" href="https://drive.google.com/file/d/1dan9A9uHonLh2ZwUs_WWaEyeG0Lv54GF/preview" data-resume target="_blank" rel="noopener">Resume ↗</a>
+  </div>
+</div></section>
+</main>
+
+<style>
+.case{display:none}.case.on{display:block}
+.case .back{display:inline-flex;align-items:center;gap:6px;color:var(--mut);text-decoration:none;font-weight:500;min-height:44px}
+.case .back:hover{color:var(--ink)}
+.ch{padding-top:20px}.ch h1{font-size:clamp(40px,5.6vw,68px);max-width:18ch;margin:14px 0 18px}
+.ch .sum{font-size:clamp(18px,2vw,21px);max-width:58ch;color:var(--ink);line-height:1.5}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border-radius:var(--r);overflow:hidden;margin:32px 0;border:1px solid var(--line)}
+.meta div{background:var(--sf);padding:16px 18px}.meta span{display:block;font-size:12.5px;color:var(--mut);margin-bottom:4px}.meta b{font-weight:500;font-size:15px}
+.cover{border-radius:calc(var(--r) + 8px);background:var(--soft);padding:clamp(16px,4vw,48px)}
+.cover .shot{border:0;box-shadow:0 30px 60px -30px #1f1e2470}
+.cblk{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(16px,4vw,56px);padding:clamp(28px,4vw,52px) 0;border-top:1px solid var(--line)}
+.cblk h2{font-size:clamp(26px,3vw,34px)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px}.steps li::before{content:counter(s);width:32px;height:32px;border-radius:50%;background:var(--soft);color:var(--acc-t);display:grid;place-items:center;font-weight:600;font-size:14px}
+.steps b{display:block}.steps span{color:var(--mut)}
+.dec{display:grid;gap:14px}.dec .card{padding:22px}
+.dec h3{font-size:20px;font-family:Inter,sans-serif;font-weight:600;margin-bottom:12px}
+.opt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.opt div{border-radius:12px;padding:12px 14px;font-size:14.5px;background:var(--bg2)}.opt div.pick{background:var(--soft);color:var(--ink);outline:1.5px solid color-mix(in srgb,var(--acc) 45%,transparent)}
+.opt small{display:block;font-size:12px;font-weight:600;color:var(--mut);margin-bottom:3px}.opt .pick small{color:var(--acc-t)}
+.dec p{font-size:15px;margin:0 0 6px}.dec p em{font-style:normal;font-weight:600}
+.outs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.outs div{padding:20px}.outs b{display:block;font:500 clamp(30px,3.4vw,40px)/1 Fraunces,serif;color:var(--acc-t);margin-bottom:8px}.outs span{color:var(--mut);font-size:14.5px}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.adopt .track{position:relative;height:16px;background:var(--line);border-radius:999px;margin:16px 0 8px}
+.adopt .track i{position:absolute;inset:0 auto 0 0;width:49%;background:var(--acc);border-radius:999px;transition:width 1.6s cubic-bezier(.2,.7,.2,1)}
+.adopt .scale{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
+.adopt .big{font:500 clamp(48px,6vw,72px)/1 Fraunces,serif;color:var(--acc-t);font-variant-numeric:tabular-nums}
+.agents{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:16px}
+.ag{display:grid;gap:8px;align-content:start}.ag button{text-align:left;min-height:60px;padding:12px 16px;border:1px solid var(--line);border-radius:var(--r);background:var(--sf);color:var(--ink);cursor:pointer;font:inherit}
+.ag button b{display:block;font-size:15.5px}.ag button span{font-size:13px;color:var(--mut)}
+.ag button[aria-selected=true]{border-color:var(--acc);background:var(--soft)}.ag button[aria-selected=true] b{color:var(--acc-t)}
+.chat{display:grid;gap:10px;align-content:start}.msg{padding:12px 16px;border-radius:16px;background:var(--sf);border:1px solid var(--line);font-size:15px;max-width:560px}.msg.me{justify-self:end;background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.msg code{background:var(--bg2);padding:1px 5px;border-radius:4px}.msg.me code{background:#ffffff2a}
+.next{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:32px 0;border-top:1px solid var(--line)}
+.next a{text-decoration:none;font:400 clamp(22px,2.6vw,30px) Fraunces,serif;color:var(--ink)}.next a small{display:block;font:500 13px Inter,sans-serif;color:var(--mut)}
+@media(max-width:860px){.cblk{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:repeat(2,minmax(0,1fr))}.agents{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.opt,.gal{grid-template-columns:minmax(0,1fr)}}
+</style>
+<article class="case band" id="caseView" tabindex="-1" aria-live="polite"><div class="wrap" id="caseBody" data-gallery></div></article>
+<footer>Designed and hand-coded by Kentalé Morris II in HTML, CSS and JavaScript. Every demo is keyboard accessible.</footer>
+
+<style>
+.ov{position:fixed;inset:0;background:#1f1e2466;backdrop-filter:blur(4px);display:none;align-items:flex-start;justify-content:center;padding:12vh 16px;z-index:50}
+.ov.open{display:flex}.pal{width:min(540px,100%);background:var(--sf);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 30px 80px #1f1e2450}
+.pal input{width:100%;border:0;border-bottom:1px solid var(--line);padding:18px 20px;font:17px Inter,sans-serif;background:var(--sf);color:var(--ink)}.pal input:focus{outline:none}
+.pal ul{list-style:none;margin:0;padding:8px;max-height:340px;overflow:auto}.pal li{padding:12px 14px;border-radius:10px;cursor:pointer;display:flex;justify-content:space-between;gap:10px}.pal li span{color:var(--mut);font-size:13px}
+.pal li[aria-selected=true]{background:var(--soft);color:var(--acc-t)}
+.lbx{position:fixed;inset:0;z-index:70;background:#14151cf2;display:none;flex-direction:column;align-items:center;justify-content:center;padding:60px 16px 24px;gap:12px}
+.lbx.open{display:flex}.lbx img{max-width:min(1400px,100%);max-height:calc(100vh - 160px);border-radius:10px;background:#fff;object-fit:contain}
+.lbx p{color:#e8e8f2;margin:0;text-align:center;font-size:15px;max-width:70ch}.lbx .lc{color:#a3a5bd;font-size:13px}
+.lbx button{position:absolute;width:48px;height:48px;border-radius:50%;border:0;background:#ffffff22;color:#fff;font-size:22px;cursor:pointer}
+.lbx .x{top:12px;right:12px}.lbx .pv{left:12px;top:50%}.lbx .nx{right:12px;top:50%}
+body.inspect [data-ds]{outline:1.5px dashed var(--acc);outline-offset:3px;position:relative}
+body.inspect [data-ds]::after{content:attr(data-ds);position:absolute;top:-11px;left:8px;font:600 11px/1 Inter,sans-serif;background:var(--acc);color:var(--acc-ink);padding:3px 7px;border-radius:999px;z-index:7;white-space:nowrap;pointer-events:none}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,90px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:500;transition:transform .25s;z-index:80}.toast{visibility:hidden}.toast.on{transform:translate(-50%,0);visibility:visible}
+@media(max-width:600px){.lbx .pv,.lbx .nx{top:auto;bottom:16px}}
+</style>
+<div class="ov" id="ov"><div class="pal" role="dialog" aria-modal="true" aria-label="Jump to section"><input id="palI" role="combobox" aria-expanded="true" aria-controls="palL" placeholder="Jump to…" autocomplete="off"><ul id="palL" role="listbox"></ul></div></div>
+<div class="lbx" id="lbx" role="dialog" aria-modal="true" aria-label="Screenshot viewer"><button class="x" aria-label="Close">✕</button><button class="pv" aria-label="Previous screenshot">‹</button><img id="lbImg" alt=""><p id="lbCap"></p><p class="lc" id="lbCount"></p><button class="nx" aria-label="Next screenshot">›</button></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const toastEl=$('#toast');let tt;const toast=m=>{toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('on'),1900)};
+const copy=async t=>{try{await navigator.clipboard.writeText(t);toast('Copied')}catch(e){toast('Copy was blocked, select the text instead')}};
+const tabKeys=(list,sel,act)=>list.addEventListener('keydown',e=>{const bs=[...list.querySelectorAll(sel)],i=bs.indexOf(document.activeElement);if(i<0)return;const n=['ArrowRight','ArrowDown'].includes(e.key)?1:['ArrowLeft','ArrowUp'].includes(e.key)?-1:0;if(!n)return;e.preventDefault();const b=bs[(i+n+bs.length)%bs.length];act(b);b.focus()});
+const shot=(src,cap,kind)=>`<button class="shot" data-src="${src}" data-cap="${esc((kind?kind+' · ':'')+cap)}"><img src="work/${src}" alt="${esc((kind?kind+' screenshot: ':'')+cap)}" loading="lazy" width="740"><span>${esc(cap)}</span></button>`;
+
+/* ---------- tokens ---------- */
+const SW=[['Periwinkle','#5466d6'],['Sage','#3f7a5e'],['Blush','#b04a6c'],['Clay','#a05a2c'],['Lavender','#7b62c4'],['Slate','#44546a']];
+const DEN=[['Compact',.75],['Comfy',1],['Airy',1.3]];
+const DEF={acc:'#5466d6',r:14,pad:1,scale:1.2};let T={...DEF},expF='CSS';
+try{const s=JSON.parse(localStorage.getItem('km-tokens-v2')||'{}');if(s&&typeof s==='object')Object.assign(T,s)}catch(e){}
+if(!SW.some(s=>s[1]===T.acc))T.acc=DEF.acc;
+$('#sw').innerHTML=SW.map(([n,c])=>`<button role="radio" aria-label="${n}" data-c="${c}" style="background:${c}"></button>`).join('');
+$('#den').innerHTML=DEN.map(([n,v])=>`<button role="radio" data-v="${v}">${n}</button>`).join('');
+const FMT=['CSS','React Native','JSON'];
+$('#expTabs').innerHTML=FMT.map(f=>`<button role="tab" data-f="${f}">${f}</button>`).join('');
+function exportText(){const r=T.r,p=(+T.pad).toFixed(2),s=(+T.scale).toFixed(2);
+  return {CSS:`:root {\n  --color-brand-primary: ${T.acc};\n  --radius-base: ${r}px;\n  --space-density: ${p};\n  --type-scale: ${s};\n}`,
+  'React Native':`export const tokens = {\n  color: { brandPrimary: '${T.acc}' },\n  radius: { base: ${r} },\n  space: { density: ${p} },\n  type: { scale: ${s} },\n};`,
+  JSON:JSON.stringify({color:{brand:{primary:{$value:T.acc}}},radius:{base:{$value:r+'px'}},space:{density:{$value:+p}},type:{scale:{$value:+s}}},null,2)}[expF]}
+function apply(){
+  root.style.setProperty('--acc',T.acc);root.style.setProperty('--r',T.r+'px');root.style.setProperty('--pad',T.pad);root.style.setProperty('--scale',T.scale);
+  $$('#sw button').forEach(b=>{const on=b.dataset.c===T.acc;b.setAttribute('aria-checked',on);b.tabIndex=on?0:-1});
+  $$('#den button').forEach(b=>{const on=+b.dataset.v===+T.pad;b.setAttribute('aria-checked',on);b.tabIndex=on?0:-1});
+  $$('#expTabs button').forEach(b=>{const on=b.dataset.f===expF;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});
+  $('#rad').value=T.r;$('#radO').textContent=T.r+'px';$('#sc').value=T.scale;$('#scO').textContent=(+T.scale).toFixed(2);$('#chipHex').textContent=T.acc;
+  $('#tokOut').textContent=exportText();
+  try{localStorage.setItem('km-tokens-v2',JSON.stringify(T))}catch(e){}
+}
+$('#sw').addEventListener('click',e=>{const b=e.target.closest('button');if(b){T.acc=b.dataset.c;apply()}});tabKeys($('#sw'),'button',b=>{T.acc=b.dataset.c;apply()});
+$('#den').addEventListener('click',e=>{const b=e.target.closest('button');if(b){T.pad=+b.dataset.v;apply()}});tabKeys($('#den'),'button',b=>{T.pad=+b.dataset.v;apply()});
+$('#expTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){expF=b.dataset.f;apply()}});tabKeys($('#expTabs'),'button',b=>{expF=b.dataset.f;apply()});
+$('#rad').addEventListener('input',e=>{T.r=+e.target.value;apply()});$('#sc').addEventListener('input',e=>{T.scale=+e.target.value;apply()});
+$('#reset').addEventListener('click',()=>{T={...DEF};apply();toast('Tokens reset')});
+$('#copyTok').addEventListener('click',()=>copy($('#tokOut').textContent));
+apply();
+
+/* ---------- case studies ---------- */
+const CS={
+datatable:{t:'Canvas DataTable',cover:['table-columns.png','Column manager with filter, visibility, pinning and drag handles'],
+ card:'Leading the table that 1,200+ internal apps build on, from discovery to Storybook.',tags:['Discovery','Component API','Accessibility'],
+ sum:'Tables are where internal tools get dense: sorting, filtering, selection, editing, grouping. I led the design and build of Canvas’s DataTable so very different workflows could share one accessible, well-documented component.',
+ meta:[['Role','Design and engineering lead'],['When','2024 – 2026'],['Partners','Design, engineering, product teams'],['Stack','React, TypeScript, Storybook, Figma']],
+ problem:'Every team needed a table, and every team needed it a little differently. The component had to stay predictable for keyboard and screen reader users while handling large datasets and complex interactions, and its API had to stretch without breaking.',
+ steps:[['Discovery','Research findings, shared terminology, discovery questions and reference table patterns, presented back to the team.'],['Prioritization','Collected enhancement asks and ran a ranking survey to turn them into ordered requirements.'],['Design architecture','Templates across density, scrolling, fixed headers and pagination in light and dark, built on header and content cell primitives.'],['Coded prototype','Storybook stories for editable cells, grouping, row selection and a column manager, all on synthetic data.'],['Interaction quality','Keyboard interaction, focus behavior and large-dataset handling refined alongside Autocomplete and Combobox.']],
+ dec:[['Primitives or one big configurable table?','One component with many props','Composable header and content cell primitives','Teams’ needs varied too much for one prop list. Primitives let them compose what they need while sharing behavior.','More pieces to learn, so templates and stories carry the defaults.'],
+      ['Build the loudest requests first, or rank them?','Ship requests as they arrive','Rank asks with the teams who use them','A ranking survey turned a long wish list into an order the team could defend.','A slower start in exchange for building the right things first.'],
+      ['Commit the API early, or prototype the hard states first?','Lock the props and iterate in product','Prove editing, grouping and column management in Storybook','The hardest states shape the API. Prototyping them first avoids breaking changes later.','Prototype time up front.']],
+ outs:[['1,200+','internal applications use the DataTable surface'],['49→84%','Canvas adoption growth I contributed to'],['3','related patterns refined: DataTable, Autocomplete, Combobox']],
+ gal:[['table-discovery-1.png','Discovery: findings, terminology and reference tables','Figma'],['table-discovery-2.png','Discovery: enhancement asks, ranking survey and requirements','Figma'],['table-templates.png','Templates across density, scrolling, headers, pagination, light and dark','Figma'],['table-primitives.png','Header and content cell primitives with nested controls','Figma'],['table-editable.png','Editable cells, sortable headers, info icons and pagination','Storybook'],['table-grouping.png','Grouping with expandable age and status groups','Storybook']],
+ learn:'I can drive a high-complexity component from discovery through design architecture to coded prototype, and keep it accessible as it grows.'},
+migration:{t:'Canvas v8 modernization',cover:['shell-storybook.png','Application shell in dark mode on the modernized foundations'],
+ card:'Redesigns only count when teams adopt them. Codemods, tokens and support moved adoption from 49% to 84%.',tags:['Design tokens','Codemods','Migration','Testing'],
+ sum:'Canvas v8 modernized the system’s components and foundations. My focus was making the upgrade the easy path: token mapping and theming, codemods for the mechanical work, and hands-on support for the rest.',
+ meta:[['Role','Drove modernization work'],['When','2024 – present'],['Partners','Design systems team, product teams'],['Stack','React, TypeScript, tokens, codemods, CI/CD']],
+ problem:'Teams on legacy implementations had hard-coded values and older APIs. A new version is a cost to them, so if migrating is slow or risky, adoption stalls and the system splits in two.',
+ steps:[['Redesign','Component redesigns aligned with design, including the application shell: GlobalHeader, SideNav and layout.'],['Token mapping','Mapped legacy values to design tokens and theming so components restyle consistently, including dark mode.'],['Codemods','Automated the mechanical upgrade steps so teams spend time on judgment calls, not find and replace.'],['Migration support','Docs, Storybook examples and direct help for the cases tooling can’t cover.'],['Reliability','Automated tests, accessibility updates, CI/CD, and now Cypress to Playwright with screenshot and Prefix visual regression checks.']],
+ dec:[['Guide teams by hand, or automate the upgrade?','Migration guides only','Codemods plus guides for edge cases','Mechanical changes are where teams lose time and confidence. Automating them makes the upgrade small.','Codemods must be tested carefully, since a bad transform spreads fast.'],
+      ['Keep hex values, or move to tokens?','Update colors in place','Map everything to semantic tokens','Tokens make theming, dark mode and future changes one decision instead of hundreds.','A mapping effort up front, and new vocabulary for teams.'],
+      ['Ship tooling and step back, or stay close?','Publish and wait','Pair tooling with hands-on support','Support surfaces the cases tooling misses and builds the trust that drives adoption.','Team time, and it doesn’t scale forever, so the learnings feed back into docs.']],
+ outs:[['84%','of Canvas-eligible apps on Canvas, up from 49%'],['v8','modernized components, tokens and theming'],['VR','visual regression coverage growing with the Playwright move']],
+ extra:'adopt',
+ gal:[['shell-header.png','GlobalHeader anatomy, nested pieces and responsive variants','Figma'],['shell-sidenav.png','SideNav sticker sheet and interactive shell frames','Figma'],['shell-storybook.png','Full application shell in dark mode','Storybook'],['datepicker-figma.png','Date range states and quick-select presets','Figma']],
+ learn:'Adoption is a product problem. The best component work pairs the redesign with the path to get there.'},
+ai:{t:'Canvas AI Agent',cover:['chat-storybook.png','Chat component with assistant and user messages, avatars and input'],
+ card:'Builder, reviewer and migrator workflows that help engineers and AI tools apply the system correctly.',tags:['AI workflows','Developer experience','Verification'],
+ sum:'Design system guidance lives across docs, stories and people’s heads. I lead Canvas AI Agent work, shaping builder, reviewer and migrator workflows so engineers and AI-assisted tools apply Canvas correctly, and so their output can be checked.',
+ meta:[['Role','Lead'],['When','2026 – present'],['Partners','Design systems team, engineers using AI tools'],['Stack','Canvas guidance, Storybook, Playwright, Copilot, Cursor']],
+ problem:'AI coding tools are fast but don’t know a design system’s rules. Left alone, they hard-code values, skip accessibility and reach for deprecated components, which creates new inconsistency at machine speed.',
+ steps:[['Builder','Helps compose UI from Canvas parts and tokens instead of raw markup.'],['Reviewer','Checks changes against system guidance: accessible names, token use, deprecated parts.'],['Migrator','Assists upgrades by pairing codemods with guidance for the manual cases.'],['Verification','Output is checked the same way human code is: stories, screenshots, visual regression and code review.']],
+ dec:[['One general assistant, or focused workflows?','A single do-everything agent','Three workflows with clear jobs','Narrow jobs make guidance specific and results easier to evaluate.','More surfaces to maintain.'],
+      ['Trust the output, or verify it?','Accept suggestions that look right','Run AI output through the same checks as human code','Looking right isn’t being right. Existing tests and review catch drift early.','Slower than accepting output blindly, and worth it.']],
+ outs:[['3','workflows: builder, reviewer, migrator'],['1','quality bar for human and AI-written code']],
+ extra:'agents',
+ gal:[['chat-storybook.png','Chat component: messages, timestamps, custom avatars, input and send','Storybook']],
+ learn:'AI makes a design system more valuable, not less, as long as the system is written down clearly enough to be checked against.'}};
+const ORDER=['datatable','migration','ai'];
+$('#works').innerHTML=ORDER.map(k=>{const c=CS[k];return `<a class="wk card" href="#case-${k}" data-ds="CaseCard"><div class="cv"><img src="work/${c.cover[0]}" alt="${esc(c.cover[1])}" loading="lazy" width="740"></div><div class="tx"><h3>${esc(c.t)}</h3><p>${esc(c.card)}</p><div class="row">${c.tags.map(t=>`<span class="chip">${esc(t)}</span>`).join('')}</div><span class="go">Read the case study →</span></div></a>`}).join('');
+const AG=[['Builder','Composes UI from Canvas parts',[['me','Build a filterable list of releases with a bulk delete.'],['ai','Use <code>DataTable</code> with row selection and a toolbar. Put the bulk delete in a <code>Dialog</code> with a destructive tone, and space it with <code>space.md</code> tokens instead of raw pixels.']]],['Reviewer','Checks changes against the system',[['me','Review this PR for design-system issues.'],['ai','Two findings. The icon-only button has no accessible name, so add <code>aria-label</code>. Line 42 hard-codes a hex color, so use <code>color.brand.primary</code> to keep theming intact.']]],['Migrator','Helps teams upgrade',[['me','Help me migrate this screen to v8.'],['ai','I found 4 legacy imports. The codemod handles 3. The legacy <code>Select</code> needs a manual move to <code>Combobox</code>, because async search behaves differently.']]]];
+let agI=0;
+function renderAg(){const a=$('#ag'),c=$('#chat');if(!a)return;a.innerHTML=AG.map((x,i)=>`<button role="tab" aria-selected="${i===agI}" tabindex="${i===agI?0:-1}" data-i="${i}"><b>${x[0]}</b><span>${x[1]}</span></button>`).join('');c.innerHTML=AG[agI][2].map(m=>`<div class="msg ${m[0]}">${m[1]}</div>`).join('')}
+function runAdopt(){const bar=$('#adBar'),n=$('#adN');if(!bar)return;bar.style.transition='none';bar.style.width='49%';n.textContent='49%';void bar.offsetWidth;bar.style.transition='';
+  requestAnimationFrame(()=>{bar.style.width='84%';if(reduce){n.textContent='84%';return}const t0=performance.now();const step=t=>{const p=Math.min((t-t0)/1600,1);n.textContent=Math.round(49+35*(1-Math.pow(1-p,3)))+'%';if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}
+function renderCase(k){const c=CS[k],i=ORDER.indexOf(k),nx=ORDER[(i+1)%3];
+  const extra=c.extra==='adopt'?`<div class="cblk"><h2>Adoption</h2><div class="card pad adopt" data-ds="AdoptionMeter"><div style="font-weight:600;font-size:14px">Canvas adoption, eligible apps</div><div class="big" id="adN">49%</div><div class="track" aria-hidden="true"><i id="adBar"></i></div><div class="scale"><span>Start 49%</span><span>Now 84%</span></div><button class="btn ghost" id="replay" type="button" style="margin-top:16px">Replay</button></div></div>`
+   :c.extra==='agents'?`<div class="cblk"><h2>The workflows</h2><div><div class="agents"><div class="ag" role="tablist" aria-label="Agent workflows" id="ag"></div><div class="chat" id="chat" aria-live="polite"></div></div><p class="note">Illustrative exchanges that describe each workflow, not real transcripts.</p></div></div>`:'';
+  $('#caseBody').innerHTML=`<a class="back" href="#work">← All work</a><header class="ch"><div class="row">${c.tags.map(t=>`<span class="chip">${esc(t)}</span>`).join('')}</div><h1>${esc(c.t)}</h1><p class="sum">${esc(c.sum)}</p></header>
+  <div class="meta">${c.meta.map(m=>`<div><span>${esc(m[0])}</span><b>${esc(m[1])}</b></div>`).join('')}</div>
+  <div class="cover">${shot(c.cover[0],c.cover[1],'')}</div>
+  <div class="cblk" style="margin-top:48px"><h2>The problem</h2><p class="lead" style="color:var(--ink);font-size:18px">${esc(c.problem)}</p></div>
+  <div class="cblk"><h2>What I did</h2><ol class="steps">${c.steps.map(s=>`<li><div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div></li>`).join('')}</ol></div>
+  <div class="cblk"><h2>Decisions and trade-offs</h2><div class="dec">${c.dec.map(d=>`<div class="card"><h3>${esc(d[0])}</h3><div class="opt"><div><small>Considered</small>${esc(d[1])}</div><div class="pick"><small>Chose</small>${esc(d[2])}</div></div><p><em>Why:</em> ${esc(d[3])}</p><p style="color:var(--mut)"><em>Cost:</em> ${esc(d[4])}</p></div>`).join('')}</div></div>
+  ${extra}
+  <div class="cblk"><h2>Outcome</h2><div class="outs">${c.outs.map(o=>`<div class="card"><b>${esc(o[0])}</b><span>${esc(o[1])}</span></div>`).join('')}</div></div>
+  <div class="cblk"><h2>The work</h2><div class="gal">${c.gal.map(g=>shot(g[0],g[1],g[2])).join('')}</div></div>
+  <div class="cblk"><h2>What I took away</h2><p class="take" style="margin:0">${esc(c.learn)}</p></div>
+  <nav class="next" aria-label="Case study navigation"><a href="#work"><small>Back to</small>All work</a><a href="#case-${nx}" style="text-align:right"><small>Next case study</small>${esc(CS[nx].t)} →</a></nav>`;
+  if(c.extra==='adopt'){runAdopt();$('#replay').addEventListener('click',runAdopt)}
+  if(c.extra==='agents'){agI=0;renderAg();$('#ag').addEventListener('click',e=>{const b=e.target.closest('button');if(b){agI=+b.dataset.i;renderAg();$('#ag').children[agI].focus()}});tabKeys($('#ag'),'button',b=>{agI=+b.dataset.i;renderAg()})}
+}
+let lastMainY=0;
+function route(){const h=location.hash.slice(1),m=h.match(/^case-(datatable|migration|ai)$/),cv=$('#caseView'),main=$('#main');
+  if(m){if(main.style.display!=='none')lastMainY=scrollY;renderCase(m[1]);main.style.display='none';cv.classList.add('on');scrollTo(0,0);cv.focus({preventScroll:true});document.title=CS[m[1]].t+' · Kentalé Morris II'}
+  else{const was=main.style.display==='none';main.style.display='';cv.classList.remove('on');document.title='Kentalé Morris II';
+    if(h){const t=document.getElementById(h);if(t&&was)requestAnimationFrame(()=>t.scrollIntoView())}else if(was)scrollTo(0,lastMainY)}}
+addEventListener('hashchange',route);route();
+
+/* ---------- Figma to Storybook ---------- */
+const CASES=[
+{n:'Button and ButtonGroup',lv:'Primitive',tags:['States','Tokens','A11y readiness','Storybook controls'],
+ intro:'Buttons are the foundation every product surface relies on. I started with the primitive, then expanded it into grouped actions and coded states.',
+ cx:'Simple visually, complex systemically: variants, sizes, icon placement, loading and disabled behavior, full-width layouts, anchors, grouped actions and invalid-state prevention.',
+ fig:['Button family with primary, secondary, ghost and default treatments','Sticker sheets for size, spacing, icons and state combinations','Nested Button and ButtonGroup components for reuse','Accessibility labels and focus states planned alongside visuals'],
+ figImg:[['button-system.png','Button system with variant matrices and sticker sheets'],['button-figma.png','ButtonGroup as a composed primitive with nested buttons, sizes and states']],
+ sb:['Stories for every variant, including disabled, loading, anchor, icons and sizes','ButtonGroup behavior validated across configurations','Controls for variant, size, disabled, full width, loading and icon-only props','A shared surface where design and engineering confirm the API matches the system'],
+ sbImg:[['button-storybook.png','ButtonGroup story: variants, full width, icon-only, disabled groups and loading']],
+ take:'I define a UI primitive as a reusable system, considering the design, the code API, the invalid states and the documentation together.'},
+{n:'Autocomplete',lv:'Intermediate',tags:['Multi-select','Overflow chips','Custom input','Error states'],
+ intro:'Autocomplete moves from static controls to stateful form behavior. Figma defines the rules for selection, overflow and chips, and Storybook turns them into a prop-driven lab.',
+ cx:'Single and multi-select, chips, custom input, errors, helper text, read-only display, loading, filtering, tree data and select-all behavior.',
+ fig:['Selector definitions for single, multi-select and createable entries','Chip creation, removal and selection-limit behavior','Overflow-chip patterns for long values and dense forms','Specs for default, hover, active, disabled and helper text'],
+ figImg:[['autocomplete-behavior.png','Behavior for chips, select all, cursor placement and dropdowns'],['autocomplete-states.png','States and specs, including createable rows, widths and padding']],
+ sb:['All-variant stories comparing single, multi, custom input and errors','Controls for selection, helper text, read-only, filtering and loading','An interaction lab for chips, dropdowns, tree data and select-all','Ambiguity surfaced before engineers reused the component'],
+ sbImg:[['autocomplete-storybook.png','All-variants story: default, custom input, required error, tree and read-only']],
+ take:'I take a complex form control from interaction rules to a prop-driven prototype, reducing ambiguity before it spreads.'},
+{n:'DatePicker',lv:'Intermediate',tags:['Date logic','Validation','Range selection','Quick select'],
+ intro:'Interaction design under business rules: range selection, quick-select presets and disabled-date validation, well beyond a calendar grid.',
+ cx:'The calendar is simple. The logic isn’t: validation, hover and active states, ranges, keyboard access, presets and business rules all interact.',
+ fig:['Date range input states and feedback patterns','MVP quick-select requirements and presets','Alternate treatments for calendar and inputs','Edge cases clarified up front'],
+ figImg:[['datepicker-figma.png','Date range states, quick-select presets, hover and active states']],
+ sb:['Single-date and date-range stories','Disabled-date validation rules','Quick-select workflow and preset states','Controls testing for predictable behavior'],
+ sbImg:[['datepicker-storybook.png','Range selection, validation rules and the quick-select workflow']],
+ take:'I design and prototype date-logic complexity into a testable coded workflow.'},
+{n:'Application Shell',lv:'Advanced',tags:['GlobalHeader','SideNav','Dark mode','Responsive'],
+ intro:'A shift from single components to product scaffolding: navigation, search, notifications, identity, breadcrumbs, tabs and dark mode.',
+ cx:'Where design systems become product infrastructure: responsive headers, nested navigation, active states, collapsed sidebars and alert banners.',
+ fig:['GlobalHeader component anatomy','Responsive sticker sheet','SideNav system','Interactive Figma frames'],
+ figImg:[['shell-header.png','GlobalHeader anatomy, nested pieces and responsive variants'],['shell-sidenav.png','SideNav sticker sheet and interactive shell frames']],
+ sb:['Dark-mode layout story','Stress-testing with synthetic content','Shared layout primitives','A bridge between design and implementation'],
+ sbImg:[['shell-storybook.png','Full application shell in dark mode with banner, search, nav, breadcrumbs and tabs']],
+ take:'I help teams standardize whole product surfaces: navigation, layout, theming and page structure.'},
+{n:'DataTable',lv:'Advanced',tags:['Discovery','Column management','Grouping','Component API'],
+ intro:'The strongest evidence of growing complexity, from discovery and prioritization to component architecture and coded behavior.',
+ cx:'Density, scrolling, sorting, filtering, selection, grouping, pagination, editable cells, column management, pinning, empty states and dark mode.',
+ fig:['Discovery into the problem space and user needs','Library comparisons and collected conventions','Findings turned into ranked requirements','Templates, light and dark docs, and reusable primitives'],
+ figImg:[['table-discovery-1.png','Discovery: findings, terminology and reference tables'],['table-discovery-2.png','Discovery: enhancement asks, ranking survey and planning'],['table-templates.png','Templates across density, scrolling, headers, pagination, light and dark'],['table-primitives.png','Header and content cell primitives with column manager pieces']],
+ sb:['Editable-cell stories testing real workflows','Grouping for expandable data sets','Row selection for data review','Column manager for visibility, pinning and drag'],
+ sbImg:[['table-editable.png','Editable cells, sortable headers, info icons and pagination'],['table-grouping.png','Grouping with expandable age and status groups'],['table-columns.png','Column manager with filter, visibility, pin and drag']],
+ take:'I drive a high-complexity component from discovery through design architecture to coded prototype.'},
+{n:'Chat',lv:'Advanced',tags:['Conversational UI','Avatars','Message states','AI-ready'],
+ intro:'Conversational, AI-adjacent interface work: message patterns, avatars, timestamps and input behavior for assistant-driven products.',
+ cx:'Sender identity, assistant and user alignment, bubbles, timestamps, input and submit handling, disabled and error states, and scrolling.',
+ fig:['Conversational layout and message structure','Avatar and sender identity patterns','Sent, received and error states','Input and send-action specs'],figImg:[],
+ sb:['Stories testing layout and spacing','Synthetic assistant and user exchanges','Avatars, timestamps and alignment in code','Input, send and state handling'],
+ sbImg:[['chat-storybook.png','Chat with assistant and user messages, timestamps, custom avatars and input']],
+ take:'I prototype conversational UI with realistic message structure and state handling.'}];
+const H=[36,50,62,74,88,100];let csI=0;
+const lane=(cls,title,list,imgs,kind)=>`<div class="lane card ${cls}"><h4><i></i>${title}</h4><ul>${list.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${imgs.length?`<div class="shots">${imgs.map(m=>shot(m[0],m[1],kind)).join('')}</div>`:''}</div>`;
+function renderCS(){
+  $('#stair').innerHTML=CASES.map((c,i)=>`<button role="tab" id="cst${i}" aria-selected="${i===csI}" tabindex="${i===csI?0:-1}" aria-controls="csPanel" style="--h:${H[i]}%" data-i="${i}"><span class="nm">${i+1}</span><b>${esc(c.n)}</b><small>${c.lv}</small></button>`).join('');
+  const c=CASES[csI];$('#csPanel').setAttribute('aria-labelledby','cst'+csI);
+  $('#csPanel').innerHTML=`<div class="cs-top"><div><h3>${esc(c.n)}</h3><p>${esc(c.intro)}</p><div class="row">${c.tags.map(t=>`<span class="chip">${esc(t)}</span>`).join('')}</div></div><div class="cx"><strong>Indicator of complexity</strong>${esc(c.cx)}</div></div>
+  <div class="lanes">${lane('fg','Figma design work',c.fig,c.figImg,'Figma')}${lane('sb','Storybook coded prototype',c.sb,c.sbImg,'Storybook')}</div><p class="take">${esc(c.take)}</p>`}
+$('#stair').addEventListener('click',e=>{const b=e.target.closest('button');if(b){csI=+b.dataset.i;renderCS();$('#cst'+csI).focus()}});
+tabKeys($('#stair'),'button',b=>{csI=+b.dataset.i;renderCS();setTimeout(()=>$('#cst'+csI).focus())});
+renderCS();
+
+/* ---------- lightbox ---------- */
+const lbx=$('#lbx');let lbList=[],lbI=0,lbBack=null;
+const showLb=i=>{lbI=(i+lbList.length)%lbList.length;const s=lbList[lbI];$('#lbImg').src='work/'+s.dataset.src;$('#lbImg').alt=s.dataset.cap;$('#lbCap').textContent=s.dataset.cap;$('#lbCount').textContent=(lbI+1)+' of '+lbList.length};
+document.addEventListener('click',e=>{const s=e.target.closest('.shot');if(!s)return;const g=s.closest('[data-gallery]');lbList=g?[...g.querySelectorAll('.shot')]:[s];lbBack=s;showLb(lbList.indexOf(s));lbx.classList.add('open');lbx.querySelector('.x').focus()});
+const closeLb=()=>{lbx.classList.remove('open');if(lbBack&&document.body.contains(lbBack))lbBack.focus()};
+lbx.querySelector('.x').addEventListener('click',closeLb);lbx.querySelector('.pv').addEventListener('click',()=>showLb(lbI-1));lbx.querySelector('.nx').addEventListener('click',()=>showLb(lbI+1));
+lbx.addEventListener('click',e=>{if(e.target===lbx)closeLb()});
+lbx.addEventListener('keydown',e=>{if(e.key==='Escape')closeLb();else if(e.key==='ArrowRight')showLb(lbI+1);else if(e.key==='ArrowLeft')showLb(lbI-1);else if(e.key==='Tab'){const f=[...lbx.querySelectorAll('button')],i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}});
+
+/* ---------- lab tabs ---------- */
+const labSel=b=>{$$('#labTabs button').forEach(x=>{const on=x===b;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;$('#'+x.getAttribute('aria-controls')).hidden=!on})};
+$('#labTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){labSel(b);if(b.id==='lt-vr')placeDiff()}});
+tabKeys($('#labTabs'),'button',b=>{labSel(b);if(b.id==='lt-vr')placeDiff()});
+
+/* DataTable */
+const ROWS=[['Accordion','Disclosure','stable','AA',96,'8.4.0'],['Autocomplete','Input','stable','AA',91,'8.4.0'],['Badge','Display','stable','AA',99,'8.2.1'],['Button','Action','stable','AA',100,'8.4.2'],['Combobox','Input','stable','AA',94,'8.4.0'],['DataTable','Data','stable','AA',97,'8.5.0'],['DatePicker','Input','beta','AA',88,'8.5.0-beta'],['Dialog','Overlay','stable','AA',98,'8.3.0'],['Drawer','Overlay','beta','AA',85,'8.5.0-beta'],['Grid (legacy)','Layout','deprecated','A',62,'7.9.3'],['Pagination','Navigation','stable','AA',95,'8.1.0'],['Select (legacy)','Input','deprecated','A',58,'7.9.3'],['Tabs','Navigation','stable','AA',97,'8.4.1'],['Toast','Feedback','stable','AA',93,'8.2.0'],['Tooltip','Overlay','stable','AA',90,'8.3.2']];
+const COLS=[['Component','s'],['Category','s'],['Status','s'],['WCAG','s'],['Test coverage %','n'],['Version','s']];
+let sortI=-1,sortD=1,sel=new Set(),fq='',fr=0,fc=1;const dt=$('#dt');
+function rowsView(){let r=ROWS.map((x,i)=>({x,i})).filter(o=>!fq||o.x.slice(0,3).join(' ').toLowerCase().includes(fq));if(sortI>=0)r.sort((a,b)=>{const A=a.x[sortI],B=b.x[sortI];return (COLS[sortI][1]==='n'?A-B:String(A).localeCompare(B))*sortD});return r}
+function cells(){return [...dt.tBodies[0].rows].map(r=>[...r.cells])}
+function setRoving(focus){const c=cells();if(!c.length||c[0].length<2)return;fr=Math.min(fr,c.length-1);fc=Math.min(fc,c[0].length-1);c.flat().forEach(td=>td.tabIndex=-1);const t=c[fr][fc];t.tabIndex=0;if(focus)t.focus()}
+function renderDT(){const v=rowsView(),all=v.length&&v.every(o=>sel.has(o.i)),some=v.some(o=>sel.has(o.i));
+  dt.tHead.innerHTML=`<tr><th scope="col"><input type="checkbox" id="selAll" aria-label="Select all visible rows" ${all?'checked':''}></th>${COLS.map((c,i)=>`<th scope="col" ${sortI===i?`aria-sort="${sortD>0?'ascending':'descending'}"`:''} class="${c[1]==='n'?'n':''}"><button data-i="${i}">${c[0]}<span class="ar" aria-hidden="true">${sortI===i?(sortD>0?'▲':'▼'):'↕'}</span></button></th>`).join('')}</tr>`;
+  $('#selAll').indeterminate=some&&!all;
+  dt.tBodies[0].innerHTML=v.length?v.map(o=>`<tr aria-selected="${sel.has(o.i)}" data-i="${o.i}"><td tabindex="-1"><input type="checkbox" tabindex="-1" aria-label="Select ${esc(o.x[0])}" ${sel.has(o.i)?'checked':''}></td>${o.x.map((c,j)=>`<td tabindex="-1" class="${COLS[j][1]==='n'?'n':''}">${j===2?`<span class="st ${c}">${c[0].toUpperCase()+c.slice(1)}</span>`:esc(c)}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="7" style="text-align:center;padding:28px;color:var(--mut)">No components match “${esc(fq)}”.</td></tr>`;
+  $('#selC').textContent=sel.size+' selected';setRoving(false)}
+dt.addEventListener('click',e=>{const sb=e.target.closest('th button');if(sb){const i=+sb.dataset.i;if(sortI===i)sortD*=-1;else{sortI=i;sortD=1}renderDT();dt.querySelector(`th button[data-i="${i}"]`).focus();return}
+  if(e.target.id==='selAll'){const v=rowsView();v.forEach(o=>e.target.checked?sel.add(o.i):sel.delete(o.i));renderDT();$('#selAll').focus();return}
+  const td=e.target.closest('tbody td');if(!td||!td.parentElement.dataset.i)return;const tr=td.parentElement;fr=tr.rowIndex-1;fc=td.cellIndex;
+  if(td.cellIndex===0){const i=+tr.dataset.i;sel.has(i)?sel.delete(i):sel.add(i);renderDT()}setRoving(true)});
+dt.addEventListener('keydown',e=>{const td=e.target.closest('tbody td');if(!td)return;const c=cells(),R=c.length,C=c[0].length;let h=true;
+  switch(e.key){case'ArrowDown':fr=Math.min(fr+1,R-1);break;case'ArrowUp':fr=Math.max(fr-1,0);break;case'ArrowRight':fc=Math.min(fc+1,C-1);break;case'ArrowLeft':fc=Math.max(fc-1,0);break;case'Home':fc=0;break;case'End':fc=C-1;break;
+  case' ':case'Enter':{const i=+c[fr][0].parentElement.dataset.i;sel.has(i)?sel.delete(i):sel.add(i);renderDT();break}default:h=false}
+  if(h){e.preventDefault();setRoving(true)}});
+$('#q').addEventListener('input',e=>{fq=e.target.value.trim().toLowerCase();fr=0;renderDT()});
+const setDen=b=>{$$('#dtDen button').forEach(x=>{x.setAttribute('aria-checked',x===b);x.tabIndex=x===b?0:-1});dt.classList.toggle('compact',b.dataset.v==='compact')};
+$('#dtDen').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setDen(b)});tabKeys($('#dtDen'),'button',setDen);
+renderDT();
+
+/* Combobox */
+const TOK=[['color.brand.primary','#5466d6'],['color.text.default','#1f1e24'],['color.text.subtle','#6a6873'],['color.border.focus','3px ring'],['color.feedback.error','#b8413a'],['color.feedback.success','#2f7a55'],['space.xs','4px'],['space.sm','8px'],['space.md','16px'],['space.lg','24px'],['space.xl','40px'],['radius.sm','6px'],['radius.base','14px'],['radius.pill','999px'],['type.body.size','16px'],['type.heading.lg','46px'],['focus.ring.width','3px'],['focus.ring.offset','3px'],['motion.duration.fast','120ms'],['motion.easing.standard','cubic-bezier(.2,.7,.2,1)'],['elevation.overlay','0 24px 50px'],['z.modal','1000']];
+const cbi=$('#cbi'),cbl=$('#cbl'),logEl=$('#log');let opts=[],act=-1;
+const say=m=>{const d=document.createElement('div');d.innerHTML='<b>sr</b> '+esc(m);logEl.appendChild(d);while(logEl.children.length>40)logEl.firstChild.remove();logEl.scrollTop=logEl.scrollHeight};
+const hl=(t,q)=>{if(!q)return esc(t);const i=t.toLowerCase().indexOf(q);return i<0?esc(t):esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,i+q.length))+'</mark>'+esc(t.slice(i+q.length))};
+function openCb(){const q=cbi.value.trim().toLowerCase();opts=TOK.filter(t=>t[0].includes(q));act=-1;
+  cbl.innerHTML=opts.length?opts.map((t,i)=>`<li role="option" id="op${i}" aria-selected="false"><span>${hl(t[0],q)}</span><small>${esc(t[1])}</small></li>`).join(''):'<li class="empty" role="option" aria-disabled="true">No tokens found</li>';
+  cbl.hidden=false;cbi.setAttribute('aria-expanded','true');cbi.removeAttribute('aria-activedescendant');say(opts.length+(opts.length===1?' result':' results')+' available.')}
+function closeCb(){cbl.hidden=true;cbi.setAttribute('aria-expanded','false');cbi.removeAttribute('aria-activedescendant');act=-1}
+function move(n){if(!opts.length)return;act=(n+opts.length)%opts.length;$$('#cbl li').forEach((l,i)=>l.setAttribute('aria-selected',i===act));cbi.setAttribute('aria-activedescendant','op'+act);$('#op'+act).scrollIntoView({block:'nearest'});say(opts[act][0]+', '+(act+1)+' of '+opts.length)}
+function pick(i){const t=opts[i];cbi.value=t[0];closeCb();$('#cbp').innerHTML='Selected <strong>'+esc(t[0])+'</strong> = <code>'+esc(t[1])+'</code>';say(t[0]+', selected. Find a design token, combobox, collapsed.')}
+cbi.addEventListener('focus',()=>say('Find a design token, combobox, collapsed, has autocomplete, edit text.'));
+cbi.addEventListener('input',openCb);
+cbi.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();if(cbl.hidden)openCb();move(act+1)}else if(e.key==='ArrowUp'){e.preventDefault();if(cbl.hidden)openCb();move(act-1)}else if(e.key==='Enter'&&act>=0&&!cbl.hidden){e.preventDefault();pick(act)}else if(e.key==='Escape'){if(!cbl.hidden){closeCb();say('Collapsed.')}else if(cbi.value){cbi.value='';say('Cleared.')}}});
+cbi.addEventListener('blur',()=>setTimeout(closeCb,120));
+cbl.addEventListener('mousedown',e=>{const li=e.target.closest('li[id]');if(li){e.preventDefault();pick(+li.id.slice(2))}});
+$('#cbt').addEventListener('click',()=>{if(cbl.hidden){cbi.focus();openCb()}else closeCb()});
+
+/* Visual diff */
+const vr=$('#vr'),vrx=$('#vrx');
+const setX=p=>{p=Math.max(0,Math.min(100,p));vr.style.setProperty('--x',p+'%');vrx.value=p};
+vrx.addEventListener('input',e=>setX(+e.target.value));
+let drag=false;const fromEv=e=>{const r=vr.getBoundingClientRect();setX((e.clientX-r.left)/r.width*100)};
+vr.addEventListener('pointerdown',e=>{drag=true;vr.setPointerCapture(e.pointerId);fromEv(e)});vr.addEventListener('pointermove',e=>{if(drag)fromEv(e)});vr.addEventListener('pointerup',()=>drag=false);
+function placeDiff(){const bt=vr.querySelector('.layer.b .bt'),b=$('#dbx');if(!bt.offsetWidth)return;b.style.left=(bt.offsetLeft-6)+'px';b.style.top=(bt.offsetTop-6)+'px';b.style.width=(bt.offsetWidth+12)+'px';b.style.height=(bt.offsetHeight+12)+'px'}
+const vrRo=new ResizeObserver(placeDiff);vrRo.observe(vr);
+$('#diffT').addEventListener('change',e=>{vr.classList.toggle('showdiff',e.target.checked);placeDiff();if(e.target.checked){setX(0);toast('1 region changed: button padding, color and radius')}});
+
+/* Codemod */
+const CM={before:`<span class="c">// v7: legacy table, props scattered</span>
+import { Table } from '@system/legacy';
+
+&lt;Table
+  data={rows}
+  striped
+  color="#5466d6"
+  onRowClick={open}
+/&gt;`,after:`<span class="c">// v8: shared DataTable, tokens over hex</span>
+import { DataTable } from '@system/react';
+
+&lt;DataTable
+  rows={rows}
+  variant="striped"
+  tone="brand"
+  onRowActivate={open}
+/&gt;`,diff:`<span class="d">- import { Table } from '@system/legacy';</span><span class="a">+ import { DataTable } from '@system/react';</span>
+<span class="d">- &lt;Table data={rows} striped</span><span class="a">+ &lt;DataTable rows={rows} variant="striped"</span><span class="d">-   color="#5466d6"</span><span class="a">+   tone="brand"            <span class="c">// token, themeable</span></span><span class="d">-   onRowClick={open} /&gt;</span><span class="a">+   onRowActivate={open} /&gt; <span class="c">// click + Enter</span></span>
+<span class="c">$ npx system-codemod v7-to-v8 src/
+  ✔ 3 transforms applied</span>`};
+const showCM=b=>{$('#code').innerHTML=CM[b.dataset.v];$$('#migTabs button').forEach(x=>{x.setAttribute('aria-selected',x===b);x.tabIndex=x===b?0:-1})};
+$('#migTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showCM(b)});tabKeys($('#migTabs'),'button',showCM);
+showCM($('#migTabs button'));
+
+/* About */
+const JOBS=[['Senior Software Engineer, Design Systems','Target · Minneapolis','Sept 2026 – Present',['Lead the evolution of shared Canvas components and interaction patterns, improving APIs, accessibility, developer experience and adoption.','Lead the move of component tests from Cypress to Playwright with screenshot and Prefix visual regression coverage.','Lead Canvas AI Agent work: builder, reviewer and migrator workflows.']],['Software Engineer, Design Systems','Target · Minneapolis','Aug 2024 – Sep 2026',['Led end-to-end design and build of Canvas’s DataTable, used across 1,200+ internal applications.','Refined DataTable, Autocomplete and Combobox for keyboard interaction, focus and large datasets.','Drove Canvas v8 modernization: redesigns, token mapping, theming, codemods and migration support.','Contributed to Canvas adoption growth from 49% to 84% of eligible apps.']],['Frontend Software Engineer','Target · Minneapolis','Jul 2023 – Aug 2024',['Built reusable React and TypeScript components, including a security dashboard 1,000+ teams use to review and act on findings.','Turned product, design and technical requirements into responsive, accessible frontends.']],['Frontend Software Engineer','NewDay Impact Investing · San Francisco','Aug 2021 – May 2023',['Led development of the startup’s first website with React and CSS.','Built tools that improved internal workflow efficiency by nearly 200%.']]];
+$('#tl').innerHTML=JOBS.map((j,i)=>`<article class="job"><header><h3>${j[0]}</h3><span class="when">${j[2]}</span></header><div class="org">${j[1]}</div>${i<2?`<ul>${j[3].map(b=>`<li>${b}</li>`).join('')}</ul>`:`<details><summary>Show details</summary><ul>${j[3].map(b=>`<li>${b}</li>`).join('')}</ul></details>`}</article>`).join('');
+const SK=[['Frontend','React, TypeScript, JavaScript, HTML, CSS, Sass, React Native (working knowledge), Component APIs, Responsive UI'],['Design systems','Storybook, Design Tokens, Theming, Figma, Codemods, Migration Tooling, Documentation'],['Accessibility','WCAG, ARIA, Keyboard Navigation, Focus Management, Screen Readers'],['Quality','Playwright, Cypress, Prefix Visual Regression, Unit, Integration, E2E, CI/CD'],['AI and workflow','GitHub Copilot, Cursor, Enterprise ChatGPT, Git, Code Review, Agile']];
+$('#skills').innerHTML=SK.map(s=>`<div class="card" data-ds="SkillGroup"><h3>${s[0]}</h3><div class="row">${s[1].split(', ').map(c=>`<span class="chip">${c}</span>`).join('')}</div></div>`).join('')+`<div class="card"><h3>Education</h3><p style="margin:0;font-size:15px">B.S. Computer Science, Fisk University, 2023<br><span style="color:var(--mut)">Google UX Design Professional Certificate, 2023</span></p></div>`;
+
+/* Resume: use a local resume.pdf when the site is self-hosted with one */
+fetch('resume.pdf',{method:'HEAD'}).then(r=>{if(r.ok&&/pdf/i.test(r.headers.get('content-type')||''))$$('[data-resume]').forEach(l=>l.href='resume.pdf')}).catch(()=>{});
+
+/* Copy, inspect, palette */
+$$('[data-copy]').forEach(b=>b.addEventListener('click',()=>copy(b.dataset.copy)));
+$('#inspectBtn').addEventListener('click',e=>{const on=document.body.classList.toggle('inspect');e.currentTarget.setAttribute('aria-pressed',on);toast(on?'Inspect on: every component is labeled':'Inspect off')});
+const SEC=[['Selected work','work'],['Case study: Canvas DataTable','case-datatable'],['Case study: Canvas v8 modernization','case-migration'],['Case study: Canvas AI Agent','case-ai'],['Token playground','playground'],['Figma to Storybook','process'],['Component lab','lab'],['About and experience','about'],['Contact','contact']];
+const ov=$('#ov'),palI=$('#palI'),palL=$('#palL');let pv=[],pa=0,lastF=null;
+const renderPal=()=>{const q=palI.value.toLowerCase();pv=SEC.filter(s=>s[0].toLowerCase().includes(q));pa=Math.min(pa,Math.max(pv.length-1,0));palL.innerHTML=pv.map((s,i)=>`<li role="option" id="pl${i}" aria-selected="${i===pa}" data-id="${s[1]}">${s[0]}<span>#${s[1]}</span></li>`).join('')||'<li>No match</li>';if(pv.length)palI.setAttribute('aria-activedescendant','pl'+pa)};
+const openPal=()=>{lastF=document.activeElement;ov.classList.add('open');palI.value='';pa=0;renderPal();palI.focus()};
+const closePal=()=>{ov.classList.remove('open');lastF&&lastF.focus()};
+const go=id=>{ov.classList.remove('open');if(location.hash==='#'+id){route();const t=document.getElementById(id);t&&t.scrollIntoView()}else location.hash=id};
+$('#cmdBtn').addEventListener('click',openPal);
+document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();ov.classList.contains('open')?closePal():openPal()}});
+palI.addEventListener('input',()=>{pa=0;renderPal()});
+palI.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();pa=(pa+1)%Math.max(pv.length,1);renderPal()}else if(e.key==='ArrowUp'){e.preventDefault();pa=(pa-1+pv.length)%Math.max(pv.length,1);renderPal()}else if(e.key==='Enter'&&pv[pa])go(pv[pa][1]);else if(e.key==='Escape')closePal();else if(e.key==='Tab')e.preventDefault()});
+palL.addEventListener('click',e=>{const li=e.target.closest('li[data-id]');if(li)go(li.dataset.id)});
+ov.addEventListener('click',e=>{if(e.target===ov)closePal()});
+}
+</script>
+</body>
+</html>
